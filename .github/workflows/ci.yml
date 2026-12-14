@@ -11,26 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check Ruby syntax and verify Cask SHA-256 digests
-        run: |
-          ruby -e '
-            require "digest"
-            require "tempfile"
-            EMPTY_SHA = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-            Dir.glob("Casks/*.rb").sort.each do |f|
-              abort "Ruby syntax check failed for #{f}" unless system("ruby", "-c", f)
-              txt = File.read(f)
-              ver = txt[/version\s+"([^"]+)"/, 1] or abort "Missing version in #{f}"
-              sha = txt[/sha256\s+"([0-9a-f]{64})"/, 1] or abort "Missing sha256 in #{f}"
-              url = txt[/url\s+"([^"]+)"/, 1] or abort "Missing url in #{f}"
-              url = url.gsub("\#{version}", ver)
-              abort "Empty-file sha256 in #{f}" if sha == EMPTY_SHA
-              Tempfile.create(["cask-", ".bin"]) do |tmp|
-                tmp.close
-                abort "Download failed for #{f}: #{url}" unless system("curl", "-fsSL", "--connect-timeout", "15", "--max-time", "60", "--retry", "3", url, "-o", tmp.path)
-                abort "Downloaded empty file for #{f}: #{url}" if File.size(tmp.path) == 0
-                actual = Digest::SHA256.file(tmp.path).hexdigest
-                abort "SHA-256 mismatch for #{f}: expected #{sha}, got #{actual}" unless actual == sha
-                puts "OK #{f} (#{File.size(tmp.path)} bytes, sha256=#{actual})"
-              end
-            end
-          '
+        run: ./scripts/verify-casks.rb
