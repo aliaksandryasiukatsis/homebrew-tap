@@ -1,6 +1,6 @@
 cask "cadence" do
-  version "0.4.2"
-  sha256 "d60d40efb7b23f5bf15d973352cfeb6016a3304e85d175f0e0ef71ba237e3fe5"
+  version "0.5.0"
+  sha256 "1adbc905943249f824e1152fef71a9970781dcde6273dc421f680e9769c5efb6"
 
   url "https://github.com/aliaksandryasiukatsis/cadence-macos/releases/download/v#{version}/Cadence-#{version}-macos-arm64.zip"
   name "Cadence"
