@@ -1,14 +1,16 @@
 cask "purrcore" do
-  version "0.9.1"
-  sha256 "a2e5d83963fa3d88df695d3a07af435be05bb3c436128e685ee196f65413da98"
+  arch arm: "arm64", intel: "x86_64"
 
-  url "https://github.com/aliaksandryasiukatsis/purrcore/releases/download/v#{version}/PurrCore-#{version}-macos-arm64.zip"
+  version "0.9.2"
+  sha256 arm:   "036f79d70703c5ed800146146beecebcc1cd75a964cbef0e8c31635996c0f9e9",
+         intel: "0cc0f5bed89a03dbe043e384aef6d996ec1bd7de5982b2ee16fb6925e5481e08"
+
+  url "https://github.com/aliaksandryasiukatsis/purrcore/releases/download/v#{version}/PurrCore-#{version}-macos-#{arch}.zip"
   name "PurrCore"
   desc "Keep your own pet in your macOS menu bar + CPU/GPU/RAM/SSD, USB-C/EDID & Services/Tunnels monitor"
   homepage "https://github.com/aliaksandryasiukatsis/purrcore"
 
   depends_on macos: ">= :sonoma"
-  depends_on arch: :arm64
 
   app "PurrCore.app"
 
